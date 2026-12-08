@@ -1,7 +1,7 @@
 /**
  * Region catalogue: country -> state -> city.
  *
- * This is the ONLY place a city is named. Screens read from this list, so adding a
+ * This is the ONLY place a country, state, city or road segment is named. Screens read from this list, so adding a
  * city, state or country is a data change, never a code change. When the database is
  * connected this list is replaced by rows from the regions tables (PostGIS boundaries).
  */
@@ -68,6 +68,33 @@ export const CITIES: City[] = [
   },
 ];
 
+/**
+ * A named stretch of road inside a city. Traffic records and future predictions attach to
+ * these. In the database each one also stores its line on the map (PostGIS).
+ */
+export interface RoadSegment {
+  id: string;
+  cityId: string;
+  name: string;
+}
+
+export const ROAD_SEGMENTS: RoadSegment[] = [
+  { id: "in-rj-jaipur-tonk-road", cityId: "in-rj-jaipur", name: "Tonk Road" },
+  { id: "in-rj-jaipur-mi-road", cityId: "in-rj-jaipur", name: "MI Road" },
+  { id: "in-rj-jaipur-ajmer-road", cityId: "in-rj-jaipur", name: "Ajmer Road" },
+  { id: "in-rj-jaipur-jln-marg", cityId: "in-rj-jaipur", name: "JLN Marg" },
+  { id: "in-rj-jaipur-sikar-road", cityId: "in-rj-jaipur", name: "Sikar Road" },
+  { id: "in-rj-jaipur-delhi-road", cityId: "in-rj-jaipur", name: "Delhi Road" },
+];
+
+export function roadSegmentsOf(cityId: string): RoadSegment[] {
+  return ROAD_SEGMENTS.filter((segment) => segment.cityId === cityId);
+}
+
+export function getRoadSegment(segmentId: string): RoadSegment | undefined {
+  return ROAD_SEGMENTS.find((segment) => segment.id === segmentId);
+}
+
 /** The city shown first: whichever entry is marked as the launch city. */
 export const DEFAULT_CITY_ID: string =
   CITIES.find((city) => city.rollout === "launch")?.id ?? CITIES[0]?.id ?? "";
@@ -99,16 +126,4 @@ export function cityLabel(cityId: string): string {
   const region = getRegion(city.regionId);
   const country = region ? getCountry(region.countryId) : undefined;
   return [city.name, region?.name, country?.name].filter(Boolean).join(", ");
-}
-
-/** Converts a latitude/longitude into a position (0-100%) inside a city's bounds. */
-export function projectToBounds(
-  point: { lat: number; lng: number },
-  bounds: GeoBounds,
-): { x: number; y: number } {
-  const clamp = (value: number) => Math.min(100, Math.max(0, value));
-  return {
-    x: clamp(((point.lng - bounds.west) / (bounds.east - bounds.west)) * 100),
-    y: clamp(((bounds.north - point.lat) / (bounds.north - bounds.south)) * 100),
-  };
 }
