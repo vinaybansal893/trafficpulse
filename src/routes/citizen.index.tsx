@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { DEFAULT_CITY_ID } from "@/lib/regions";
 import { sampleIncidentsForCity } from "@/lib/sample-data";
 import { pageHead } from "@/lib/seo";
+import { isOfficialRecord } from "@/lib/traffic";
 
 export const Route = createFileRoute("/citizen/")({
   head: () => pageHead("Citizen overview", "Your traffic overview, map and recent reports."),
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/citizen/")({
 });
 
 function CitizenOverview() {
+  const inCity = sampleIncidentsForCity(DEFAULT_CITY_ID);
   return (
     <>
       <PageHeader title="Traffic overview" description="What is happening on the roads in your city, and where your own reports stand.">
@@ -37,8 +39,11 @@ function CitizenOverview() {
         <Panel title="Traffic map" description="Reported incidents by location.">
           <TrafficMap />
         </Panel>
-        <Panel title="Recent reports in your city" description="Newest first." sample>
-          <IncidentTable incidents={sampleIncidentsForCity(DEFAULT_CITY_ID).slice(0, 4)} />
+        <Panel title="Verified incidents in your city" description="Confirmed by a traffic authority or an official source." sample>
+          <IncidentTable incidents={inCity.filter((item) => isOfficialRecord(item) && item.status === "verified")} />
+        </Panel>
+        <Panel title="Unverified citizen reports" description="Sent by people on the road and not yet confirmed. Treat as unconfirmed." sample>
+          <IncidentTable incidents={inCity.filter((item) => !isOfficialRecord(item) && item.status !== "rejected")} />
         </Panel>
       </div>
     </>

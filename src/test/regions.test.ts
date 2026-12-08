@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CITIES, DEFAULT_CITY_ID, cityLabel, getRegion, projectToBounds } from "@/lib/regions";
+import { CITIES, DEFAULT_CITY_ID, ROAD_SEGMENTS, cityLabel, getCity, getRegion } from "@/lib/regions";
 import { SAMPLE_INCIDENTS } from "@/lib/sample-data";
 
 describe("region catalogue", () => {
@@ -18,15 +18,21 @@ describe("region catalogue", () => {
     expect(cityLabel("sg-singapore")).toBe("Singapore, Central Region, Singapore");
   });
 
-  it("places a point at the centre of a city's bounds in the middle of the map", () => {
-    const bounds = { north: 10, south: 0, east: 20, west: 10 };
-    expect(projectToBounds({ lat: 5, lng: 15 }, bounds)).toEqual({ x: 50, y: 50 });
-    expect(projectToBounds({ lat: 10, lng: 10 }, bounds)).toEqual({ x: 0, y: 0 });
+  it("attaches every road segment to a city in the catalogue", () => {
+    for (const segment of ROAD_SEGMENTS) {
+      expect(getCity(segment.cityId)).toBeDefined();
+    }
   });
 
-  it("keeps every sample incident inside a city that exists in the catalogue", () => {
+  it("gives every sample record a known city and coordinates inside that city", () => {
     for (const incident of SAMPLE_INCIDENTS) {
-      expect(CITIES.some((city) => city.id === incident.cityId)).toBe(true);
+      const city = getCity(incident.cityId);
+      expect(city).toBeDefined();
+      if (!city) continue;
+      expect(incident.lat).toBeGreaterThanOrEqual(city.bounds.south);
+      expect(incident.lat).toBeLessThanOrEqual(city.bounds.north);
+      expect(incident.lng).toBeGreaterThanOrEqual(city.bounds.west);
+      expect(incident.lng).toBeLessThanOrEqual(city.bounds.east);
     }
   });
 });

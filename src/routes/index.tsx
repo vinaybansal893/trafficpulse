@@ -14,6 +14,7 @@ import { Logo } from "@/components/brand/Logo";
 import { TrafficMap } from "@/components/map/TrafficMap";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
+import { PREDICTION_HORIZONS_MINUTES } from "@/lib/traffic";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -114,9 +115,17 @@ function Landing() {
                   <Link to="/login">Log in</Link>
                 </Button>
               </div>
+              <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <Link to="/report" className="font-medium text-primary hover:underline">
+                  Report without an account
+                </Link>
+                <Link to="/track" className="font-medium text-primary hover:underline">
+                  Track a report
+                </Link>
+              </p>
               <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
                 <Timer className="size-4 text-primary" aria-hidden="true" />
-                Prediction horizons in design: 15, 30 and 60 minutes ahead.
+                Prediction horizons in design: {PREDICTION_HORIZONS_MINUTES.join(", ")} minutes ahead.
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-4 shadow-2xl shadow-primary/10">
@@ -159,7 +168,8 @@ function Landing() {
               </p>
               <ul className="mt-6 space-y-3 text-sm">
                 {[
-                  "Report congestion, accidents, roadblocks and other incidents",
+                  "Report congestion, accidents, roadblocks and road conditions",
+                  "No account needed: report as a guest and follow it with a tracking code",
                   "See reports on a map of your city",
                   "Track each report from pending verification to resolved",
                 ].map((item) => (
@@ -175,6 +185,14 @@ function Landing() {
               >
                 Create a citizen account <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
+              <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <Link to="/report" className="font-semibold text-primary hover:underline">
+                  Report as a guest
+                </Link>
+                <Link to="/track" className="font-semibold text-primary hover:underline">
+                  Track a report
+                </Link>
+              </p>
             </div>
             <div id="authorities" className="scroll-mt-20 md:border-l md:border-paper-border md:pl-10">
               <BadgeCheck className="size-7 text-primary" aria-hidden="true" />

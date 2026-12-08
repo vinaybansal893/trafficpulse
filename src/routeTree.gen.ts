@@ -15,6 +15,8 @@ import { Route as AuthorityRouteImport } from './routes/authority'
 import { Route as CitizenRouteImport } from './routes/citizen'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ReportRouteImport } from './routes/report'
+import { Route as TrackRouteImport } from './routes/track'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminAuthoritiesRouteImport } from './routes/admin.authorities'
@@ -59,6 +61,16 @@ const LoginRoute = LoginRouteImport.update({
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportRoute = ReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -144,6 +156,8 @@ export interface FileRoutesByFullPath {
   '/citizen': typeof CitizenRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/report': typeof ReportRoute
+  '/track': typeof TrackRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/authorities': typeof AdminAuthoritiesRoute
   '/admin/moderation': typeof AdminModerationRoute
@@ -164,6 +178,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/report': typeof ReportRoute
+  '/track': typeof TrackRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/authorities': typeof AdminAuthoritiesRoute
   '/admin/moderation': typeof AdminModerationRoute
@@ -188,6 +204,8 @@ export interface FileRoutesById {
   '/citizen': typeof CitizenRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/report': typeof ReportRoute
+  '/track': typeof TrackRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/authorities': typeof AdminAuthoritiesRoute
   '/admin/moderation': typeof AdminModerationRoute
@@ -213,6 +231,8 @@ export interface FileRouteTypes {
     | '/citizen'
     | '/login'
     | '/register'
+    | '/report'
+    | '/track'
     | '/admin/analytics'
     | '/admin/authorities'
     | '/admin/moderation'
@@ -233,6 +253,8 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/register'
+    | '/report'
+    | '/track'
     | '/admin/analytics'
     | '/admin/authorities'
     | '/admin/moderation'
@@ -256,6 +278,8 @@ export interface FileRouteTypes {
     | '/citizen'
     | '/login'
     | '/register'
+    | '/report'
+    | '/track'
     | '/admin/analytics'
     | '/admin/authorities'
     | '/admin/moderation'
@@ -280,6 +304,8 @@ export interface RootRouteChildren {
   CitizenRoute: typeof CitizenRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  ReportRoute: typeof ReportRoute
+  TrackRoute: typeof TrackRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -324,6 +350,20 @@ declare module '@tanstack/react-router' {
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report': {
+      id: '/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -498,6 +538,8 @@ const rootRouteChildren: RootRouteChildren = {
   CitizenRoute: CitizenRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  ReportRoute: ReportRoute,
+  TrackRoute: TrackRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

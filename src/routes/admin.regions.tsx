@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { PlainBadge } from "@/components/common/badges";
 import { NotConnected, PageHeader, Panel } from "@/components/dashboard/blocks";
-import { CITIES, getCountry, getRegion } from "@/lib/regions";
+import { CITIES, ROAD_SEGMENTS, getCity, getCountry, getRegion } from "@/lib/regions";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/admin/regions")({
@@ -50,8 +50,37 @@ function RegionsPage() {
             </table>
           </div>
         </Panel>
+        <Panel title="Road segments" description="Named stretches of road inside a city. Reports, incidents and future predictions attach to these.">
+          <div className="-mx-5 overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-sm">
+              <thead className="text-xs tracking-wide text-muted-foreground uppercase">
+                <tr>
+                  <th className="px-5 py-2 font-medium">Road segment</th>
+                  <th className="px-3 py-2 font-medium">City</th>
+                  <th className="px-3 py-2 font-medium">Reference</th>
+                  <th className="px-5 py-2 font-medium">Line on map</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {ROAD_SEGMENTS.map((segment) => (
+                  <tr key={segment.id}>
+                    <td className="px-5 py-3 font-medium text-foreground">{segment.name}</td>
+                    <td className="px-3 py-3 text-muted-foreground">{getCity(segment.cityId)?.name ?? "—"}</td>
+                    <td className="px-3 py-3 font-mono text-xs text-muted-foreground">{segment.id}</td>
+                    <td className="px-5 py-3">
+                      <PlainBadge>Stored with the database</PlainBadge>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Cities without road segments yet still accept reports; each report keeps its own coordinates.
+          </p>
+        </Panel>
         <Panel title="Add or edit a place">
-          <NotConnected title="Editing comes with the database" body="Adding countries, states and cities from this screen will be enabled once region data is stored in the database." />
+          <NotConnected title="Editing comes with the database" body="Adding countries, states, cities and road segments from this screen will be enabled once region data is stored in the database." />
         </Panel>
       </div>
     </>
