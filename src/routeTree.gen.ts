@@ -10,33 +10,276 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthorityRouteImport } from './routes/authority'
+import { Route as CitizenRouteImport } from './routes/citizen'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as AdminAuthoritiesRouteImport } from './routes/admin.authorities'
+import { Route as AdminModerationRouteImport } from './routes/admin.moderation'
+import { Route as AdminRegionsRouteImport } from './routes/admin.regions'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as AuthorityIndexRouteImport } from './routes/authority.index'
+import { Route as AuthorityClosuresRouteImport } from './routes/authority.closures'
+import { Route as AuthorityHistoryRouteImport } from './routes/authority.history'
+import { Route as AuthorityIncidentsRouteImport } from './routes/authority.incidents'
+import { Route as AuthorityReportsRouteImport } from './routes/authority.reports'
+import { Route as CitizenIndexRouteImport } from './routes/citizen.index'
+import { Route as CitizenMapRouteImport } from './routes/citizen.map'
+import { Route as CitizenReportRouteImport } from './routes/citizen.report'
+import { Route as CitizenReportsRouteImport } from './routes/citizen.reports'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorityRoute = AuthorityRouteImport.update({
+  id: '/authority',
+  path: '/authority',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CitizenRoute = CitizenRouteImport.update({
+  id: '/citizen',
+  path: '/citizen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAuthoritiesRoute = AdminAuthoritiesRouteImport.update({
+  id: '/authorities',
+  path: '/authorities',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminModerationRoute = AdminModerationRouteImport.update({
+  id: '/moderation',
+  path: '/moderation',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRegionsRoute = AdminRegionsRouteImport.update({
+  id: '/regions',
+  path: '/regions',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AuthorityIndexRoute = AuthorityIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthorityRoute,
+} as any)
+const AuthorityClosuresRoute = AuthorityClosuresRouteImport.update({
+  id: '/closures',
+  path: '/closures',
+  getParentRoute: () => AuthorityRoute,
+} as any)
+const AuthorityHistoryRoute = AuthorityHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AuthorityRoute,
+} as any)
+const AuthorityIncidentsRoute = AuthorityIncidentsRouteImport.update({
+  id: '/incidents',
+  path: '/incidents',
+  getParentRoute: () => AuthorityRoute,
+} as any)
+const AuthorityReportsRoute = AuthorityReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AuthorityRoute,
+} as any)
+const CitizenIndexRoute = CitizenIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CitizenRoute,
+} as any)
+const CitizenMapRoute = CitizenMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => CitizenRoute,
+} as any)
+const CitizenReportRoute = CitizenReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => CitizenRoute,
+} as any)
+const CitizenReportsRoute = CitizenReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => CitizenRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/authority': typeof AuthorityRouteWithChildren
+  '/citizen': typeof CitizenRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/authorities': typeof AdminAuthoritiesRoute
+  '/admin/moderation': typeof AdminModerationRoute
+  '/admin/regions': typeof AdminRegionsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/authority/closures': typeof AuthorityClosuresRoute
+  '/authority/history': typeof AuthorityHistoryRoute
+  '/authority/incidents': typeof AuthorityIncidentsRoute
+  '/authority/reports': typeof AuthorityReportsRoute
+  '/citizen/map': typeof CitizenMapRoute
+  '/citizen/report': typeof CitizenReportRoute
+  '/citizen/reports': typeof CitizenReportsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/authority/': typeof AuthorityIndexRoute
+  '/citizen/': typeof CitizenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/authorities': typeof AdminAuthoritiesRoute
+  '/admin/moderation': typeof AdminModerationRoute
+  '/admin/regions': typeof AdminRegionsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/authority/closures': typeof AuthorityClosuresRoute
+  '/authority/history': typeof AuthorityHistoryRoute
+  '/authority/incidents': typeof AuthorityIncidentsRoute
+  '/authority/reports': typeof AuthorityReportsRoute
+  '/citizen/map': typeof CitizenMapRoute
+  '/citizen/report': typeof CitizenReportRoute
+  '/citizen/reports': typeof CitizenReportsRoute
+  '/admin': typeof AdminIndexRoute
+  '/authority': typeof AuthorityIndexRoute
+  '/citizen': typeof CitizenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/authority': typeof AuthorityRouteWithChildren
+  '/citizen': typeof CitizenRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/authorities': typeof AdminAuthoritiesRoute
+  '/admin/moderation': typeof AdminModerationRoute
+  '/admin/regions': typeof AdminRegionsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/authority/closures': typeof AuthorityClosuresRoute
+  '/authority/history': typeof AuthorityHistoryRoute
+  '/authority/incidents': typeof AuthorityIncidentsRoute
+  '/authority/reports': typeof AuthorityReportsRoute
+  '/citizen/map': typeof CitizenMapRoute
+  '/citizen/report': typeof CitizenReportRoute
+  '/citizen/reports': typeof CitizenReportsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/authority/': typeof AuthorityIndexRoute
+  '/citizen/': typeof CitizenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/authority'
+    | '/citizen'
+    | '/login'
+    | '/register'
+    | '/admin/analytics'
+    | '/admin/authorities'
+    | '/admin/moderation'
+    | '/admin/regions'
+    | '/admin/users'
+    | '/authority/closures'
+    | '/authority/history'
+    | '/authority/incidents'
+    | '/authority/reports'
+    | '/citizen/map'
+    | '/citizen/report'
+    | '/citizen/reports'
+    | '/admin/'
+    | '/authority/'
+    | '/citizen/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/admin/analytics'
+    | '/admin/authorities'
+    | '/admin/moderation'
+    | '/admin/regions'
+    | '/admin/users'
+    | '/authority/closures'
+    | '/authority/history'
+    | '/authority/incidents'
+    | '/authority/reports'
+    | '/citizen/map'
+    | '/citizen/report'
+    | '/citizen/reports'
+    | '/admin'
+    | '/authority'
+    | '/citizen'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/authority'
+    | '/citizen'
+    | '/login'
+    | '/register'
+    | '/admin/analytics'
+    | '/admin/authorities'
+    | '/admin/moderation'
+    | '/admin/regions'
+    | '/admin/users'
+    | '/authority/closures'
+    | '/authority/history'
+    | '/authority/incidents'
+    | '/authority/reports'
+    | '/citizen/map'
+    | '/citizen/report'
+    | '/citizen/reports'
+    | '/admin/'
+    | '/authority/'
+    | '/citizen/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  AuthorityRoute: typeof AuthorityRouteWithChildren
+  CitizenRoute: typeof CitizenRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +291,213 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/authority': {
+      id: '/authority'
+      path: '/authority'
+      fullPath: '/authority'
+      preLoaderRoute: typeof AuthorityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/citizen': {
+      id: '/citizen'
+      path: '/citizen'
+      fullPath: '/citizen'
+      preLoaderRoute: typeof CitizenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/authorities': {
+      id: '/admin/authorities'
+      path: '/authorities'
+      fullPath: '/admin/authorities'
+      preLoaderRoute: typeof AdminAuthoritiesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/moderation': {
+      id: '/admin/moderation'
+      path: '/moderation'
+      fullPath: '/admin/moderation'
+      preLoaderRoute: typeof AdminModerationRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/regions': {
+      id: '/admin/regions'
+      path: '/regions'
+      fullPath: '/admin/regions'
+      preLoaderRoute: typeof AdminRegionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/authority/': {
+      id: '/authority/'
+      path: '/'
+      fullPath: '/authority/'
+      preLoaderRoute: typeof AuthorityIndexRouteImport
+      parentRoute: typeof AuthorityRoute
+    }
+    '/authority/closures': {
+      id: '/authority/closures'
+      path: '/closures'
+      fullPath: '/authority/closures'
+      preLoaderRoute: typeof AuthorityClosuresRouteImport
+      parentRoute: typeof AuthorityRoute
+    }
+    '/authority/history': {
+      id: '/authority/history'
+      path: '/history'
+      fullPath: '/authority/history'
+      preLoaderRoute: typeof AuthorityHistoryRouteImport
+      parentRoute: typeof AuthorityRoute
+    }
+    '/authority/incidents': {
+      id: '/authority/incidents'
+      path: '/incidents'
+      fullPath: '/authority/incidents'
+      preLoaderRoute: typeof AuthorityIncidentsRouteImport
+      parentRoute: typeof AuthorityRoute
+    }
+    '/authority/reports': {
+      id: '/authority/reports'
+      path: '/reports'
+      fullPath: '/authority/reports'
+      preLoaderRoute: typeof AuthorityReportsRouteImport
+      parentRoute: typeof AuthorityRoute
+    }
+    '/citizen/': {
+      id: '/citizen/'
+      path: '/'
+      fullPath: '/citizen/'
+      preLoaderRoute: typeof CitizenIndexRouteImport
+      parentRoute: typeof CitizenRoute
+    }
+    '/citizen/map': {
+      id: '/citizen/map'
+      path: '/map'
+      fullPath: '/citizen/map'
+      preLoaderRoute: typeof CitizenMapRouteImport
+      parentRoute: typeof CitizenRoute
+    }
+    '/citizen/report': {
+      id: '/citizen/report'
+      path: '/report'
+      fullPath: '/citizen/report'
+      preLoaderRoute: typeof CitizenReportRouteImport
+      parentRoute: typeof CitizenRoute
+    }
+    '/citizen/reports': {
+      id: '/citizen/reports'
+      path: '/reports'
+      fullPath: '/citizen/reports'
+      preLoaderRoute: typeof CitizenReportsRouteImport
+      parentRoute: typeof CitizenRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminAuthoritiesRoute: typeof AdminAuthoritiesRoute
+  AdminModerationRoute: typeof AdminModerationRoute
+  AdminRegionsRoute: typeof AdminRegionsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminAuthoritiesRoute: AdminAuthoritiesRoute,
+  AdminModerationRoute: AdminModerationRoute,
+  AdminRegionsRoute: AdminRegionsRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface AuthorityRouteChildren {
+  AuthorityClosuresRoute: typeof AuthorityClosuresRoute
+  AuthorityHistoryRoute: typeof AuthorityHistoryRoute
+  AuthorityIncidentsRoute: typeof AuthorityIncidentsRoute
+  AuthorityReportsRoute: typeof AuthorityReportsRoute
+  AuthorityIndexRoute: typeof AuthorityIndexRoute
+}
+
+const AuthorityRouteChildren: AuthorityRouteChildren = {
+  AuthorityClosuresRoute: AuthorityClosuresRoute,
+  AuthorityHistoryRoute: AuthorityHistoryRoute,
+  AuthorityIncidentsRoute: AuthorityIncidentsRoute,
+  AuthorityReportsRoute: AuthorityReportsRoute,
+  AuthorityIndexRoute: AuthorityIndexRoute,
+}
+
+const AuthorityRouteWithChildren = AuthorityRoute._addFileChildren(
+  AuthorityRouteChildren,
+)
+
+interface CitizenRouteChildren {
+  CitizenMapRoute: typeof CitizenMapRoute
+  CitizenReportRoute: typeof CitizenReportRoute
+  CitizenReportsRoute: typeof CitizenReportsRoute
+  CitizenIndexRoute: typeof CitizenIndexRoute
+}
+
+const CitizenRouteChildren: CitizenRouteChildren = {
+  CitizenMapRoute: CitizenMapRoute,
+  CitizenReportRoute: CitizenReportRoute,
+  CitizenReportsRoute: CitizenReportsRoute,
+  CitizenIndexRoute: CitizenIndexRoute,
+}
+
+const CitizenRouteWithChildren =
+  CitizenRoute._addFileChildren(CitizenRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  AuthorityRoute: AuthorityRouteWithChildren,
+  CitizenRoute: CitizenRouteWithChildren,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
