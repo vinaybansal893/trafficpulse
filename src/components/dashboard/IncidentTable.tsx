@@ -1,6 +1,6 @@
 import { SeverityBadge, StatusBadge } from "@/components/common/badges";
 import { getCity } from "@/lib/regions";
-import { INCIDENT_TYPES, type Incident } from "@/lib/traffic";
+import { INCIDENT_TYPES, SOURCE, type Incident } from "@/lib/traffic";
 
 /** Reusable incident list used by all three dashboards. */
 export function IncidentTable({ incidents, showCity = false }: { incidents: Incident[]; showCity?: boolean }) {
@@ -36,7 +36,7 @@ export function IncidentTable({ incidents, showCity = false }: { incidents: Inci
               <td className="px-3 py-3">
                 <SeverityBadge severity={incident.severity} />
               </td>
-              <td className="px-3 py-3 text-muted-foreground capitalize">{incident.source}</td>
+              <td className="px-3 py-3 text-muted-foreground">{SOURCE[incident.source].label}</td>
               <td className="px-5 py-3">
                 <StatusBadge status={incident.status} />
               </td>

@@ -127,3 +127,15 @@ export function cityLabel(cityId: string): string {
   const country = region ? getCountry(region.countryId) : undefined;
   return [city.name, region?.name, country?.name].filter(Boolean).join(", ");
 }
+
+/** Converts a latitude/longitude into a position (0-100%) inside a city's bounds. */
+export function projectToBounds(
+  point: { lat: number; lng: number },
+  bounds: GeoBounds,
+): { x: number; y: number } {
+  const clamp = (value: number) => Math.min(100, Math.max(0, value));
+  return {
+    x: clamp(((point.lng - bounds.west) / (bounds.east - bounds.west)) * 100),
+    y: clamp(((bounds.north - point.lat) / (bounds.north - bounds.south)) * 100),
+  };
+}

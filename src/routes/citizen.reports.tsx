@@ -14,11 +14,11 @@ export const Route = createFileRoute("/citizen/reports")({
 });
 
 function MyReports() {
-  const mine = SAMPLE_INCIDENTS.filter((incident) => incident.source === "citizen").slice(0, 4);
+  const mine = SAMPLE_INCIDENTS.filter((incident) => incident.source === "citizen_report").slice(0, 4);
 
   return (
     <>
-      <PageHeader title="My reports" description="Every report you submit, with its progress from submitted to resolved.">
+      <PageHeader title="My reports" description="Every report you submit, with its progress from pending verification to resolved.">
         <SampleDataBadge />
       </PageHeader>
       <ul className="space-y-4">

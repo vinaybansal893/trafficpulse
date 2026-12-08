@@ -161,7 +161,7 @@ function Landing() {
                 {[
                   "Report congestion, accidents, roadblocks and other incidents",
                   "See reports on a map of your city",
-                  "Track each report from submitted to resolved",
+                  "Track each report from pending verification to resolved",
                 ].map((item) => (
                   <li key={item} className="flex gap-3">
                     <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />

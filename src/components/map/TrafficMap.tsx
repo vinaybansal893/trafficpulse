@@ -5,7 +5,7 @@ import { SampleDataBadge, SeverityBadge, StatusBadge } from "@/components/common
 import { RegionPicker } from "@/components/map/RegionPicker";
 import { DEFAULT_CITY_ID, cityLabel, getCity, projectToBounds } from "@/lib/regions";
 import { sampleIncidentsForCity } from "@/lib/sample-data";
-import { INCIDENT_TYPES, SEVERITY, SEVERITY_ORDER, type Severity } from "@/lib/traffic";
+import { INCIDENT_TYPES, SEVERITY, SEVERITY_ORDER, SOURCE, type Severity } from "@/lib/traffic";
 import { cn } from "@/lib/utils";
 
 export function SeverityLegend({ className }: { className?: string }) {
@@ -155,7 +155,7 @@ export function TrafficMap({ showFilters = true, className }: { showFilters?: bo
               </div>
               <p className="font-medium text-foreground">{selected.title}</p>
               <p className="text-sm text-muted-foreground">
-                {INCIDENT_TYPES[selected.type].label} · {selected.location} · reported by {selected.source}
+                {INCIDENT_TYPES[selected.type].label} · {selected.location} · {SOURCE[selected.source].label}
               </p>
             </div>
           ) : (

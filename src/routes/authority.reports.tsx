@@ -16,7 +16,7 @@ export const Route = createFileRoute("/authority/reports")({
 });
 
 function IncomingReports() {
-  const queue = SAMPLE_INCIDENTS.filter((incident) => incident.source === "citizen");
+  const queue = SAMPLE_INCIDENTS.filter((incident) => incident.source === "citizen_report");
   const [selectedId, setSelectedId] = useState(queue[0]?.id ?? "");
   // Decisions live only on this screen for now; saving them needs the database.
   const [decisions, setDecisions] = useState<Record<string, ReportStatus>>({});

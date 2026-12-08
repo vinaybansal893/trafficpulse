@@ -14,7 +14,7 @@ export const Route = createFileRoute("/authority/")({
 });
 
 function AuthorityOverview() {
-  const waiting = SAMPLE_INCIDENTS.filter((item) => item.status === "submitted" || item.status === "under_review");
+  const waiting = SAMPLE_INCIDENTS.filter((item) => item.status === "pending_verification" || item.status === "under_review");
 
   return (
     <>
